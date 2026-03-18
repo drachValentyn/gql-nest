@@ -13,8 +13,8 @@ import type { StringValue } from "ms";
 import { PrismaService } from "src/prisma/prisma.service";
 import { isDev } from "src/utils/is-dev.utils";
 
-import { LoginRequest } from "./dto/login.dto";
-import { RegisterRequest } from "./dto/register.dto";
+import { LoginInput } from "./inputs/login.input";
+import { RegisterInput } from "./inputs/register.input";
 import { JwtPayload } from "./interfaces/jwt.interface";
 
 @Injectable()
@@ -37,8 +37,8 @@ export class AuthService {
     this.COOKIE_DOMAIN = configService.getOrThrow<string>("COOKIE_DOMAIN");
   }
 
-  async register(res: Response, dto: RegisterRequest) {
-    const { name, email, password } = dto;
+  async register(res: Response, input: RegisterInput) {
+    const { name, email, password } = input;
 
     const existUser = await this.prismaService.user.findUnique({
       where: {
@@ -61,8 +61,8 @@ export class AuthService {
     return this.auth(res, user.id);
   }
 
-  async login(res: Response, dto: LoginRequest) {
-    const { email, password } = dto;
+  async login(res: Response, input: LoginInput) {
+    const { email, password } = input;
 
     const existUser = await this.prismaService.user.findUnique({
       where: {
@@ -169,7 +169,7 @@ export class AuthService {
       domain: this.COOKIE_DOMAIN,
       expires,
       secure: !isDev(this.configService),
-      sameSite: isDev(this.configService) ? "none" : "lax",
+      sameSite: "lax",
     });
   }
 }

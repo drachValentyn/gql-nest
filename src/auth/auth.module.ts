@@ -2,10 +2,10 @@ import { Module } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { JwtModule } from "@nestjs/jwt";
 import { PassportModule } from "@nestjs/passport";
+import { getJwtConfig } from "src/config/jwt.config";
 
-import { AuthController } from "./auth.controller";
+import { AuthResolver } from "./auth.resolver";
 import { AuthService } from "./auth.service";
-import { getJwtConfig } from "./config/jwt.config";
 import { JwtStrategy } from "./strategies/jwt.strategy";
 
 @Module({
@@ -17,7 +17,6 @@ import { JwtStrategy } from "./strategies/jwt.strategy";
       inject: [ConfigService],
     }),
   ],
-  controllers: [AuthController],
-  providers: [AuthService, JwtStrategy],
+  providers: [AuthResolver, AuthService, JwtStrategy],
 })
 export class AuthModule {}

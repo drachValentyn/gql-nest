@@ -1,4 +1,4 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { Field, InputType } from "@nestjs/graphql";
 import {
   IsEmail,
   IsNotEmpty,
@@ -7,31 +7,21 @@ import {
   MaxLength,
 } from "class-validator";
 
-export class RegisterRequest {
-  @ApiProperty({
-    description: "Displayed name",
-    example: "John Doe",
-  })
+@InputType()
+export class RegisterInput {
+  @Field(() => String)
   @IsString({ message: "Name must be a string" })
   @IsNotEmpty()
   @MaxLength(50, { message: "Name must be no more 50 symbols" })
   name: string;
 
-  @ApiProperty({
-    description: "Displayed email",
-    example: "johndow@mail.com",
-  })
+  @Field(() => String)
   @IsString({ message: "Email must be a string" })
   @IsNotEmpty()
   @IsEmail({}, { message: "Incorrect email format" })
   email: string;
 
-  @ApiProperty({
-    description: "Password form account",
-    example: "1234656pass",
-    minLength: 6,
-    maxLength: 128,
-  })
+  @Field(() => String)
   @IsString({ message: "Password must be a string" })
   @IsNotEmpty()
   @Length(6, 120, {

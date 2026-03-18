@@ -1,22 +1,15 @@
-import { ApiProperty } from "@nestjs/swagger";
+import { Field, InputType } from "@nestjs/graphql";
 import { IsEmail, IsNotEmpty, IsString, Length } from "class-validator";
 
-export class LoginRequest {
-  @ApiProperty({
-    description: "Displayed email",
-    example: "johndow@mail.com",
-  })
+@InputType()
+export class LoginInput {
+  @Field(() => String)
   @IsString({ message: "Email must be a string" })
   @IsNotEmpty()
   @IsEmail({}, { message: "Incorrect email format" })
   email: string;
 
-  @ApiProperty({
-    description: "Password form account",
-    example: "1234656pass",
-    minLength: 6,
-    maxLength: 128,
-  })
+  @Field(() => String)
   @IsString({ message: "Password must be a string" })
   @IsNotEmpty()
   @Length(6, 120, {
